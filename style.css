@@ -1,0 +1,129 @@
+/* Simplified stylesheet - dark theme, responsive, minimal duplicates */
+:root{
+  --bg: #181818;
+  --panel: #181818;
+  --muted: #b0b0b0;
+  --accent: #4a90e2;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#e6e6e6;
+  line-height:1.45;
+}
+
+header{padding:28px 16px;text-align:center}
+/* Header and hamburger menu */
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-btn{background:transparent;border:0;padding:8px;display:inline-flex;align-items:center;justify-content:center}
+.hamburger{width:22px;height:2px;background:var(--muted);display:block;position:relative}
+.hamburger:before,.hamburger:after{content:'';position:absolute;left:0;width:22px;height:2px;background:var(--muted)}
+.hamburger:before{top:-6px}.hamburger:after{top:6px}
+.site-nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:12px 0;justify-content: center;}
+.site-nav a{text-decoration:none;color:inherit}
+.site-nav a.current-page{font-weight:bold;color:var(--muted)}
+/* Skip link (visually hidden until focused) */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;padding:8px 12px;background:#fff;color:#000;border-radius:6px;z-index:9999}
+main{width:100%;padding:48px 16px}
+section{max-width:1100px;margin:auto;padding:28px;border-radius:10px;background:var(--panel)}
+
+h1,h2,h3{margin:0 0 16px;text-align:center}
+
+/* Fade animation */
+.fade-section{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-section.visible{opacity:1;transform:none}
+
+/* About block (image + quote) */
+.about-blurb {
+  position: relative;
+}
+.about-blurb-image {
+  position: relative;
+  margin-right: 30%;
+  max-width: 100%;
+}
+.about-blurb-image img {
+  max-width: 100%;
+}
+.about-quote {
+  flex: 1;
+  background: rgba(35, 39, 42, .72);
+  padding: 28px;
+  border-left: 6px solid var(--accent);
+  font-size: 1.5rem;
+  color: var(--muted);
+  border-radius: 8px;
+  font-style: italic;
+  position: absolute;
+  top: 3rem;
+  left: 45%;
+}
+/* Galleries */
+.image-gallery{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.image-gallery img{width:min(300px,40vw);border-radius:8px;display:block}
+
+/* Tott side-by-side */
+.centered-content{display:flex;flex-direction:column;gap:20px;align-items:center}
+.about-img-side-container{display:flex;gap:32px;align-items:flex-start}
+.artist-statement{max-width:520px}
+
+/* artist attribution */
+.artist-attribution{display:block;margin-top:8px;color:#9a9a9a;font-style:italic;text-align:center}
+
+/* Music icon buttons */
+.music-icons{display:flex;gap:20px;justify-content:center}
+.icon-btn{width:56px;height:56px;border-radius:50%;display:inline-grid;place-items:center;background:#23272a;border:0;padding:8px;transition:transform .16s,box-shadow .16s}
+.icon-btn img{width:100%;height:100%;object-fit:contain}
+.icon-btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(74,144,226,.18)}
+
+/* Focus styles for keyboard users */
+a:focus,button:focus{outline:3px solid rgba(74,144,226,.35);outline-offset:2px}
+
+/* small utilities */
+.centered{display:flex;justify-content:center;align-items:center}
+
+/* Responsive tweaks */
+@media (max-width:900px){
+  .about-img-side-container{flex-direction:column;align-items:center}
+  section{padding:20px}
+}
+
+@media (max-width:750px){
+  .about-quote{font-size:1.1rem;padding:22px;}
+}
+
+@media (max-width:480px){
+  .site-nav{display:none}
+  .site-nav.open{display:block}
+  .icon-btn{width:48px;height:48px}
+  .about-quote{font-size:0.75rem;padding:18px;position:relative;left:unset;margin-top:0;}
+  .about-blurb-image{margin-right:0;}
+}
+
+footer > p {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+a.text-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.book-summary {
+  display: flex;
+  gap: 2em;
+}
+
+.kofi-button {
+  display: flex;
+  justify-content: center;
+}
+.kofi-button img {
+  max-width: 350px;
+}
